@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="一个用 GSAP 和 ScrollTrigger 制作的滚动入场动画。滚动播放，向上倒放。">
+  <meta name="theme-color" content="#f2f1eb">
+  <title>滚动，即开场 · GSAP Motion Study</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23cbf36b'/%3E%3Cpath d='M10 28V12l10 10 10-10v16' fill='none' stroke='%231b1d19' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/gsap.min.js"></script>
+  <script defer src="vendor/ScrollTrigger.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#demo">跳到动画演示</a>
+  <header class="header">
+    <a class="brand" href="#top" aria-label="滚动实验室首页"><span class="brand-mark" aria-hidden="true">m.</span><span>滚动实验室<span class="brand-sub">MOTION STUDY / 001</span></span></a>
+    <div class="header-right"><span class="tech"><i></i> GSAP × ScrollTrigger</span><button class="text-button" data-code>查看代码 <span aria-hidden="true">↗</span></button></div>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-top"><span class="eyebrow"><span class="tiny-cross" aria-hidden="true">+</span> SCROLL-DRIVEN ENTRANCE</span><span class="edition">交互实验 № 001 / 2026</span></div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="overline">每一次滚动，都是下一帧。</p>
+          <h1 id="hero-title"><span>让滚动，</span><span>成为<span class="accent-word">开场<svg viewBox="0 0 270 18" aria-hidden="true"><path d="M3 12Q130 -1 267 10"/></svg></span>。</span></h1>
+          <p class="hero-description">文字轻轻浮现，图形依次归位。<br>往下，是入场；往上，让时间倒流。</p>
+          <a class="button" href="#demo" id="start">滚动体验 <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="poster" aria-hidden="true">
+          <div class="poster-grid"></div><div class="poster-coord coord-tl">X: 000<br>Y: 000</div><div class="poster-coord coord-br">FRAME / 001</div>
+          <div class="poster-circle"></div><div class="poster-bar bar-one"></div><div class="poster-bar bar-two"></div><div class="poster-bar bar-three"></div>
+          <svg class="poster-star" viewBox="0 0 100 100"><path d="M50 0v100M0 50h100M15 15l70 70M15 85l70-70"/></svg>
+          <div class="poster-label">IN<br>MOTION<span>↗</span></div><div class="poster-stamp">滚动<br>即开场</div>
+        </div>
+      </div>
+      <div class="hero-bottom"><span><span class="mouse" aria-hidden="true"></span>向下滚动，控制动画</span><span>淡入 / 位移 / 错落入场</span><span class="hero-index">01 — 03</span></div>
+    </section>
+
+    <section class="demo" id="demo" aria-labelledby="demo-title">
+      <div class="demo-top"><span class="eyebrow"><i class="live-dot"></i> THE ENTRANCE</span><div class="motion-controls"><span class="demo-tip" id="motion-label">由你的滚动驱动</span><button class="motion-toggle" id="motion-toggle" hidden aria-pressed="false">开启动画</button></div></div>
+      <div class="demo-grid">
+        <div class="demo-copy">
+          <p class="demo-kicker">02 / 开始入场</p>
+          <h2 id="demo-title"><span class="line-mask"><span class="entrance-line">慢慢滚动。</span></span><span class="line-mask"><span class="entrance-line green">看见发生。</span></span></h2>
+          <p class="entrance-description">不赶时间，也不用按播放。<br>你滚动多少，故事就向前多少。</p>
+          <div class="step-list" aria-label="入场步骤"><div class="step"><span>01</span> 文字浮现 <i></i></div><div class="step"><span>02</span> 图形归位 <i></i></div><div class="step"><span>03</span> 完成开场 <i></i></div></div>
+        </div>
+        <div class="stage" role="img" aria-label="绿色圆形、三根线框柱和星形随滚动依次入场">
+          <div class="stage-corner corner-one"></div><div class="stage-corner corner-two"></div><div class="stage-corner corner-three"></div><div class="stage-corner corner-four"></div>
+          <div class="stage-grid"></div><div class="orb entrance-shape"></div>
+          <div class="pillars"><div class="pillar entrance-shape"></div><div class="pillar entrance-shape"></div><div class="pillar entrance-shape"></div></div>
+          <svg class="stage-star entrance-shape" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0v100M0 50h100M15 15l70 70M15 85l70-70"/></svg>
+          <span class="stage-word">hello<span class="green">.</span></span><span class="stage-tag">一切，恰好就位。</span>
+          <span class="stage-axis" aria-hidden="true">+ &nbsp; X / Y &nbsp; +</span>
+        </div>
+      </div>
+      <div class="timeline"><div class="timeline-label"><span>入场进度</span><output id="progress">000%</output></div><div class="track"><span id="progress-fill"></span><i></i><i></i><i></i></div><div class="timeline-ends"><span>SCROLL TO PLAY ↓</span><span>↑ SCROLL TO REVERSE</span></div></div>
+    </section>
+
+    <section class="outro" aria-labelledby="outro-title"><span class="eyebrow">03 / 下一次开场</span><div class="outro-main"><h2 id="outro-title">好的入场，<br>由你<span class="outro-outline">掌控。</span></h2><div><p>再滚动一次，<br>发现每一帧之间的细节。</p><a class="button" id="replay" href="#demo">重播入场 <span aria-hidden="true">↺</span></a><button class="text-button outro-code" data-code>查看核心代码 <span aria-hidden="true">↗</span></button></div></div><footer><span>GSAP × ScrollTrigger</span><span>一个关于滚动与节奏的小实验</span><a href="https://gsap.com/docs/v3/Plugins/ScrollTrigger/" target="_blank" rel="noreferrer">ScrollTrigger 文档 ↗</a></footer></section>
+  </main>
+  <dialog id="code-dialog" aria-labelledby="code-title"><div class="dialog-head"><div><span class="eyebrow">BEHIND THE MOTION</span><h2 id="code-title">让滚动接管时间线。</h2></div><button id="close-code" aria-label="关闭代码">×</button></div><p>scrub 将播放进度绑定到滚动位置；pin 在入场期间固定舞台。</p><pre><code id="code-content"></code></pre><div class="dialog-footer"><span>完整实现见 app.js</span><button class="button" id="copy-code">复制代码 <span aria-hidden="true">⧉</span></button></div></dialog>
+  <noscript><div class="notice">启用 JavaScript 后即可体验滚动动画。当前为静态展示。</div></noscript>
+  <div class="notice" id="load-error" hidden>动画库未加载，当前为静态展示。请保留 vendor 文件夹后刷新。</div>
+</body>
+</html>
